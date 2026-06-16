@@ -1,0 +1,25 @@
+{
+    "205875633496113@lid": {
+        "name": "cpkakaping",
+        "username": "Hacker Génie",
+        "pushName": "cpkakaping",
+
+        "number": "000000000000",
+        "jid": "000000000000@s.whatsapp.net",
+        "lid": "205875633496113@lid",
+
+        "role": "admin",
+
+        "profile": true,
+
+        "createdAt": "2026-06-01",
+
+        "settings": {
+            "ai": true,
+            "notifications": "all",
+            "language": "fr"
+        },
+
+        "groups": []
+    }
+}
