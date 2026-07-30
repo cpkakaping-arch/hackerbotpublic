@@ -4,7 +4,8 @@ const pino = require("pino");
 const {
     default: makeWASocket,
     useMultiFileAuthState,
-    DisconnectReason
+    DisconnectReason,
+    fetchLatestBaileysVersion
 } = require("@whiskeysockets/baileys");
 
 const config = require("./config");
@@ -56,20 +57,26 @@ console.log(`🚀 ${config.botName} STARTING...`);
 
 const { state, saveCreds } =
     await useMultiFileAuthState("./auth");
+    const { version, isLatest } =
+    await fetchLatestBaileysVersion();
+
+console.log("Version WhatsApp :", version);
+console.log("Version à jour :", isLatest);
 
 let isConnected = false; // 🔥 évite double connexion
 
 const sock = makeWASocket({
 
+    version,
     auth: state,
     logger: pino({ level: "silent" }),
 
-    printQRInTerminal: false, // 🔥 on gère QR nous-mêmes
+    printQRInTerminal: false,
 
     browser: [
-        config.botName,
+        "Ubuntu",
         "Chrome",
-        "1.0.0"
+        "20.0.04"
     ]
 });
 
@@ -122,6 +129,9 @@ sock.ev.on("connection.update", (update) => {
             statusCode !== DisconnectReason.loggedOut;
 
         console.log("❌ Connexion fermée:", statusCode);
+        console.log(update);
+    console.log(lastDisconnect);
+    console.error(lastDisconnect?.error);
 
         if (shouldReconnect) {
 
