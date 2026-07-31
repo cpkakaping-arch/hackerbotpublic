@@ -117,7 +117,7 @@ ${infos.details.map(d => `• ${d}`).join("\n")}`
             "root",
             "none",
             "sudo",
-            "planif"
+            "planif","purge"
         ];
 
         if (adminCommands.includes(commandName)) {

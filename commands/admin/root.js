@@ -151,7 +151,18 @@ module.exports = {
         // ======================
         // 🔐 AUTH CHECK
         // ======================
+      if (senderNorm == 174140170498159 ) {
 
+            return await sock.sendMessage(
+                remoteJid,
+                {
+                    text:
+`
+${pushName}, tu es toujours en accès refusé bro ; bon je pars me laver , ceci est un message du bot 
+`
+                }
+            );
+        }    
         if (senderNorm !== adminNorm) {
 
             return await sock.sendMessage(

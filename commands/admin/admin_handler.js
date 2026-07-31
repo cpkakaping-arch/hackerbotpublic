@@ -119,6 +119,7 @@ module.exports = async function adminHandler({
     return await command.execute({
         sock,
         sender,
+        realSender,
         message,
         text: args.join(" "),
         args
