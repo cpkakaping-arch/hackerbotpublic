@@ -11,7 +11,7 @@ module.exports = {
 
     botName: "Hacker Bot",
 
-    creator: "Hacker Génie",
+    creator: "cpkakaping",
 
     org: "Area Reform (Open Formation)",
 
@@ -19,11 +19,9 @@ module.exports = {
 
     geminiModel: "gemini-3.5-flash",
 
-    adminNumber: "000000000000@s.whatsapp.net",
-
     adminName: "cpkakaping",
 
-    adminLid: "205875633496113@lid",
+
 
     debug: true,
 
